@@ -2764,8 +2764,8 @@ RefPtr<StyleValue const> composite_value(PropertyID property_id, StyleValue cons
         auto& animated_list = animated_value.as_filter_value_list();
 
         // https://drafts.csswg.org/filter-effects/#addition
-        // Given two filter values representing an base value (base filter list) and a value to add (added filter list),
-        // returns the concatenation of the the two lists: ‘base filter list added filter list’.
+        // Given two filter values representing a base value (base filter list) and a value to add (added filter list),
+        // returns the concatenation of the two lists: ‘base filter list added filter list’.
         if (composite_operation == Bindings::CompositeOperation::Add) {
             Vector<FilterValue> result = underlying_list.filter_value_list();
             result.extend(animated_list.filter_value_list());

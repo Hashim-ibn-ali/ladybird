@@ -309,7 +309,7 @@ Web::KeyEvent ns_event_to_key_event(Web::KeyEvent::Type type, NSEvent* event)
         repeat = event.isARepeat;
     }
 
-    // NSEvent assigns PUA code points to to functional keys, e.g. arrow keys. Do not propagate them.
+    // NSEvent assigns PUA code points to functional keys, e.g. arrow keys. Do not propagate them.
     if (code_point >= 0xE000 && code_point <= 0xF8FF)
         code_point = 0;
 

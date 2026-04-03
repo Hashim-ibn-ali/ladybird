@@ -398,7 +398,7 @@ void TableFormattingContext::compute_table_measures()
                 // Define the baseline border spacing as the sum of the horizontal border-spacing for any columns spanned by the cell, other than the one in which the cell originates.
                 auto baseline_border_spacing = border_spacing<RowOrColumn>() * (cell_span_value - 1);
 
-                // Add contribution from all rows / columns, since we've weighted the gap to the desired spanned size by the the
+                // Add contribution from all rows / columns, since we've weighted the gap to the desired spanned size by the
                 // ratio of the max-content size based on cells of span up to N-1 of the row / column to the baseline max-content width.
                 for (auto rc_index = cell_start_rc_index; rc_index < cell_end_rc_index; rc_index++) {
                     // The contribution of the cell is the sum of:

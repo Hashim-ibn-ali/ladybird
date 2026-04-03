@@ -1610,7 +1610,7 @@ GC::Ref<JS::Cell> dispatch_actions_for_a_string(Web::WebDriver::InputState& inpu
         }
     }
 
-    // FIXME: We currently only support sending single code points to Page. Much of the above loop would break the the
+    // FIXME: We currently only support sending single code points to Page. Much of the above loop would break the
     //        text into segments, broken by graphemes / modifier keys / null keys. Until we need such support, we take
     //        the easy road here and dispatch the string as a single list of actions. When we do implement the above
     //        steps, we will likely need to implement a completely asynchronous driver (like ActionExecutor above).
