@@ -401,9 +401,7 @@ bool can_load_document_with_type(MimeSniff::MimeType const& type)
         return true;
     if (type.is_javascript()
         || type.is_json()
-        || type.essence() == "text/css"_string
-        || type.essence() == "text/plain"_string
-        || type.essence() == "text/vtt"_string) {
+        || type.type() == "text"sv) {
         return true;
     }
     if (type.essence() == "multipart/x-mixed-replace"_string)
@@ -411,8 +409,6 @@ bool can_load_document_with_type(MimeSniff::MimeType const& type)
     if (type.is_image() || type.is_audio_or_video())
         return true;
     if (type.essence() == "application/pdf"_string || type.essence() == "text/pdf"_string)
-        return true;
-    if (type.essence() == "text/markdown"sv)
         return true;
     return false;
 }
@@ -454,14 +450,10 @@ GC::Ptr<DOM::Document> load_document(HTML::NavigationParams const& navigation_pa
 
     // -> a JavaScript MIME type
     // -> a JSON MIME type that is not an explicitly supported JSON MIME type
-    // -> "text/css"
-    // -> "text/plain"
-    // -> "text/vtt"
+    // -> "text/*"
     if (type.is_javascript()
         || type.is_json()
-        || type.essence() == "text/css"_string
-        || type.essence() == "text/plain"_string
-        || type.essence() == "text/vtt"_string) {
+        || type.type() == "text"sv) {
         // Return the result of loading a text document given navigationParams and type.
         return load_text_document(navigation_params, type).release_value_but_fixme_should_propagate_errors();
     }
